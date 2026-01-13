@@ -19,3 +19,7 @@ function parseTime(timeStr) {
 const args = process.argv.slice(2);
 const timeStr = args.join(" ");
 const totalMs = parseTime(timeStr);
+
+setTimeout(() => {
+  console.log(timeStr);
+}, totalMs);
