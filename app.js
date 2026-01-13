@@ -17,9 +17,15 @@ function parseTime(timeStr) {
 }
 
 const args = process.argv.slice(2);
-const timeStr = args.join(" ");
+const timeStr = args.length > 0 ? args.join(" ") : "";
 const totalMs = parseTime(timeStr);
 
+if (totalMs > 0) {
+  console.log(`Таймер запущен на ${timeStr}. Ожидайте...`);
+} else {
+  console.log("Запущен таймер без указания времени, сработает немедленно.");
+}
+
 setTimeout(() => {
-  console.log(timeStr);
+  console.log(`Время истекло! (${timeStr || "без указания времени"})`);
 }, totalMs);
